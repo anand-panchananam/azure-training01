@@ -1,0 +1,33 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  dockerRegistryServiceConnection: '26a915e9-b8b9-4633-a55a-18bf2a070021'
+  containerRegistry: 'anandacrtraining.azurecr.io'
+  repository: 'anand-training-ima'
+  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$(Build.SourcesDirectory)'
+  tag: '$(Build.BuildId)'
+
+stages:
+  - stage: buildstage
+    displayName: this is build and push image to acr stage
+    jobs:
+      - job: buildjob 
+        displayName: this is build and push image to acr job
+        steps:
+           - task: Docker@2
+             inputs:
+               containerRegistry: 'service-ok'
+               repository: 'anand-training-ima'
+               command: 'buildAndPush'
+               Dockerfile: '**/Dockerfile'
+           
